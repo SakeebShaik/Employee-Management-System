@@ -19,6 +19,10 @@ export default function CreateEmployee() {
     const navigate = useNavigate();
 
     const submit = () => {
+        if (!name || !age || !email || !gender || !mobile || !department || !status || !salary) {
+            alert("Please fill all the details");
+            return;
+        }
         const employee = {name, age, email, gender, mobile, department, status, salary};
         axios.post("http://localhost:8080/employee", employee)
         .then(res => navigate("/readAll"))
@@ -77,5 +81,6 @@ export default function CreateEmployee() {
         <button onClick={() => navigate("/readAll")}>Back</button>
         </center>
     </>)
+
 
 }
